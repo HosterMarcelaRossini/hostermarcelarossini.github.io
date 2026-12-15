@@ -287,7 +287,7 @@ p { margin: 0; }
 
 .servico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-block: clamp(52px, 7vw, 88px); border-bottom: 1px solid var(--borda); }
 .servico:last-child { border-bottom: 0; }
-.servico:nth-child(even) .servico__media { order: -1; }
+.servico:nth-of-type(even) .servico__media { order: -1; }
 .servico .circ { width: 58px; height: 58px; background: #fff; }
 .servico .circ .ico { width: 28px; height: 28px; }
 .servico h2 { margin: 18px 0 16px; }
@@ -297,12 +297,26 @@ p { margin: 0; }
 .indicado { margin: 26px 0 30px; }
 .indicado h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--tinta); margin-bottom: 4px; }
 .indicado .lista-check { margin: 12px 0 0; gap: 10px; }
-.servico__media > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); }
+.servico__media > img, .foto-credito > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); }
 .nota { margin-top: 12px; font-size: 13.5px; color: var(--suave); }
 @media (max-width: 860px) {
   .servico { grid-template-columns: 1fr; }
-  .servico:nth-child(even) .servico__media { order: 0; }
+  .servico:nth-of-type(even) .servico__media { order: 0; }
 }
+
+/* Quem atende (topo da página Serviços) */
+.profissional { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; margin-top: clamp(40px, 5vw, 64px); padding: clamp(22px, 3vw, 34px); border: 1px solid var(--borda); border-radius: var(--raio); background: #fff; }
+.profissional img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 48%; border-radius: 16px; }
+.profissional h2 { margin: 10px 0 6px; }
+.profissional__cargo { margin-bottom: 14px; font-size: 15px; font-weight: 500; color: var(--verde-esc); }
+.profissional p:last-child { max-width: 60ch; }
+@media (max-width: 620px) { .profissional { grid-template-columns: 1fr; } .profissional img { max-width: 260px; } }
+
+/* Nome e CRO sobre as fotos de pacientes (Resolução CFO-196/2019, art. 4º) */
+.servico:has(+ .nota--fotos) { border-bottom: 0; }
+.nota--fotos { margin: 0; padding: 22px 0 40px; border-top: 1px solid var(--borda); }
+.foto-credito { position: relative; }
+.credito { position: absolute; z-index: 2; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 12px; border-radius: 999px; background: rgba(38, 48, 34, .82); color: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.35; white-space: nowrap; pointer-events: none; }
 
 /* Comparador antes/depois */
 .ad { --pos: 50%; position: relative; margin-inline: auto; aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; background: var(--verde-claro); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; cursor: ew-resize; }
@@ -318,6 +332,10 @@ p { margin: 0; }
 .ad__selo { position: absolute; z-index: 2; top: 14px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; pointer-events: none; }
 .ad__selo--antes { left: 14px; background: rgba(255, 255, 255, .94); color: var(--tinta); }
 .ad__selo--depois { right: 14px; background: var(--verde-esc); color: #fff; }
+
+/* Aviso discreto no canto da foto com fundo editado */
+.ad__nota { position: absolute; z-index: 2; right: 18px; bottom: 11px; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.4; color: rgba(255, 255, 255, .86); pointer-events: none; }
+@media (max-width: 560px) { .ad__nota { right: 16px; bottom: 42px; font-size: 15px; } }
 
 /* Vários casos no mesmo serviço (botões Caso 1, Caso 2…) */
 .casos__abas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }

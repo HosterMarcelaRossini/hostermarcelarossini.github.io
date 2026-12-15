@@ -33,7 +33,9 @@ img/                          Logo, fotos do consultório e fotos de antes/depoi
 - **Mapa**: no Google Maps, Compartilhar → Incorporar um mapa; copie o `src` do
   `<iframe>` e substitua o de `contato.html` (e o link "Como chegar" logo abaixo).
 - **Fotos de antes/depois**: duas fotos no mesmo enquadramento e tamanho, por exemplo
-  `img/antes-profilaxia.jpg` e `img/depois-profilaxia.jpg`.
+  `img/antes-clareamento.jpg` e `img/depois-clareamento.jpg`.
+- **Fotos de pacientes**: ter o termo por escrito do paciente e manter nome + CRO sobre a foto
+  (`<span class="credito">`).
 
 ## Testar no computador
 
